@@ -1,0 +1,59 @@
+﻿@model Sabores.Models.ViewModels.BebidaViewModel
+
+@{
+    Layout = "MainLayout";
+}
+@section MenuPaises {
+    <ul class="menu-paises">
+    </ul>
+}
+
+<div class="bebida-detalle">
+    <div class="encabezado-bebida">
+        <img src="https://flagcdn.com/w40/@(Model.isoPais).png" srcset="https://flagcdn.com/w80/@(Model.isoPais).png 2x" class="bandera-bebida">
+        <h1>@Model.Nombre</h1>
+    </div>
+
+    <div class="contenido-bebida">
+        <div class="imagenes-bebida">
+            <img src="~/images/@(Model.IdBebida)_1.png" class="imagen-principal">
+            <img src="~/images/@(Model.IdBebida)_2.png" class="imagen-secundaria">
+            <img src="~/images/@(Model.IdBebida)_3.png" class="imagen-secundaria">
+        </div>
+
+        <div class="info-bebida">
+            <div class="datos-bebida">
+                <div class="dato">
+                    <strong>País de Origen</strong>
+                    <span>@Model.NombrePais</span>
+                </div>
+                <div class="dato">
+                    <strong>Región</strong>
+                    <span>@Model.RegionOrigen</span>
+                </div>
+                <div class="dato">
+                    <strong>Tipo de Bebida</strong>
+                    <span>@Model.TipoBebida</span>
+                </div>
+                <div class="dato">
+                    <strong>Graduación Alcohólica</strong>
+                    <span>@Model.GraduacionAlcoholica</span>
+                </div>
+            </div>
+
+            <div class="descripcion-bebida">
+                <h2>Descripción</h2>
+                <p>@Model.Descripcion</p>
+            </div>
+
+            <div class="ingredientes-bebida">
+                <h2>Ingredientes Principales</h2>
+                <p>
+                    @Model.IngredientesPrincipales
+                </p>
+            </div>
+
+            <button class="boton-volver" onclick="window.history.back()">Volver a la lista</button>
+        </div>
+    </div>
+</div>

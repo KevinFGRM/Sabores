@@ -1,0 +1,385 @@
+﻿:root {
+    --color-fondo: #F5F5F5;
+    --color-acento: #8B0000;
+    --color-texto: #333333;
+    --color-blanco: #FFFFFF;
+    --sombra-suave: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transicion: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* Encabezado */
+header {
+    background-color: var(--color-blanco);
+    box-shadow: var(--sombra-suave);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .logo h1 {
+        font-size: 1.8rem;
+        color: var(--color-acento);
+        font-weight: normal;
+        letter-spacing: 1px;
+    }
+
+    .logo a {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+.logo-icono {
+    width: 30px;
+    height: 30px;
+    background-color: var(--color-acento);
+    border-radius: 50%;
+    position: relative;
+}
+
+    .logo-icono::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 15px;
+        height: 15px;
+        border: 2px solid var(--color-blanco);
+        border-radius: 50%;
+    }
+main {
+    padding: 2rem 0;
+}
+nav {
+    margin-top: 1rem;
+}
+
+.menu-paises {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+    .menu-paises li a {
+        text-decoration: none;
+        color: var(--color-texto);
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        transition: var(--transicion);
+        white-space: nowrap;
+    }
+
+        .menu-paises li a:hover,
+        .menu-paises li a.activo {
+            background-color: var(--color-acento);
+            color: var(--color-blanco);
+        }
+
+.seccion-pais {
+    margin-bottom: 3rem;
+    scroll-margin-top: 100px;
+}
+
+.tarjeta-pais {
+    background-color: var(--color-blanco);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    transition: var(--transicion);
+    margin-bottom: 1.5rem;
+}
+
+    .tarjeta-pais:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+.encabezado-pais {
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .encabezado-pais h2 {
+        font-size: 1.8rem;
+        font-weight: normal;
+        margin: 0;
+    }
+
+.bandera {
+    width: 40px;
+    height: 25px;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+.descripcion-pais {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+    .descripcion-pais p {
+        font-size: 1rem;
+        color: #555;
+    }
+
+.vinos-pais {
+    padding: 1.5rem;
+}
+
+    .vinos-pais h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--color-acento);
+        font-weight: normal;
+    }
+
+.lista-vinos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.vino {
+    text-align: center;
+    transition: var(--transicion);
+}
+
+    .vino:hover {
+        transform: scale(1.05);
+    }
+
+    .vino a {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+.imagen-vino {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 0.8rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.vino h4 {
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+/* Estilos específicos para la página de bebida */
+.bebida-detalle {
+    background-color: var(--color-blanco);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 2rem;
+}
+
+.encabezado-bebida {
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    padding: 2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.bandera-bebida {
+    width: 50px;
+    height: 30px;
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+.encabezado-bebida h1 {
+    font-size: 2.2rem;
+    font-weight: normal;
+    margin: 0;
+}
+
+.contenido-bebida {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.imagenes-bebida {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.imagen-principal {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.imagen-secundaria {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-bebida h2 {
+    font-size: 1.5rem;
+    color: var(--color-acento);
+    margin-bottom: 1rem;
+    font-weight: normal;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.datos-bebida {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dato {
+    margin-bottom: 1rem;
+}
+
+    .dato strong {
+        display: block;
+        color: var(--color-acento);
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+
+.descripcion-bebida {
+    margin-bottom: 1.5rem;
+}
+
+.ingredientes-bebida ul {
+    padding-left: 1.5rem;
+}
+
+.ingredientes-bebida li {
+    margin-bottom: 0.5rem;
+}
+
+.boton-volver {
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    transition: var(--transicion);
+    margin-top: 1rem;
+    border: none;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+}
+
+    .boton-volver:hover {
+        background-color: #6a0000;
+        transform: translateY(-2px);
+    }
+
+/* Pie de página */
+footer {
+    background-color: var(--color-texto);
+    color: var(--color-blanco);
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+    footer p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contenido-bebida {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .encabezado-bebida h1 {
+        font-size: 1.8rem;
+    }
+
+    .imagenes-bebida {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen-principal {
+        height: 250px;
+    }
+
+    .datos-bebida {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .encabezado-bebida {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+        .encabezado-bebida h1 {
+            font-size: 1.5rem;
+        }
+
+    .menu-paises {
+        gap: 0.8rem;
+    }
+
+        .menu-paises li a {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+}

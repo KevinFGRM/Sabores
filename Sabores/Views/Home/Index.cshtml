@@ -1,0 +1,43 @@
+﻿@model Sabores.Models.ViewModels.IndexViewModel
+@{
+    Layout = "MainLayout";
+}
+
+@section MenuPaises {
+    <ul class="menu-paises">
+        @foreach (var pais in Model.Paises)
+        {
+            <li><a href="~/Home/Index#@(pais.Nombre)">@pais.Nombre</a></li>
+        }
+    </ul>
+}
+
+@foreach (var pais in Model.Paises)
+{
+    <section id="@pais.Nombre" class="seccion-pais">
+        <div class="tarjeta-pais">
+            <div class="encabezado-pais">
+                <img src="https://flagcdn.com/w40/@(pais.Iso).png" srcset="https://flagcdn.com/w80/@(pais.Iso).png 2x" alt="Bandera @pais.Nombre" class="bandera">
+                <h2>@pais.Nombre</h2>
+            </div>
+            <div class="descripcion-pais">
+                <p>@pais.Dscripcion</p>
+            </div>
+            <div class="vinos-pais">
+                <div class="lista-vinos">
+                    @foreach (var bebida in pais.Bebidas)
+                    {
+                        <div class="vino">
+                            <a href="~/Home/Bebida/@bebida.Nombre">
+                                <img src="~/images/@(bebida.idBebida)_1.png" alt="@bebida.Nombre" class="imagen-vino">
+                                <h4>@bebida.Nombre</h4>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}
+<script src="~/menu.js"></script>
+
